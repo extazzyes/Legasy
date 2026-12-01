@@ -54,7 +54,7 @@ class LoaderMod(loader.Module):
         self.config = loader.ModuleConfig(
             loader.ConfigValue(
                 "MODULES_REPO",
-                "https://mods.xdesai.top/",
+                "https://mods.hikariatama.ru/",
                 lambda: self.strings("repo_config_doc"),
                 validator=loader.validators.Link(),
             ),
