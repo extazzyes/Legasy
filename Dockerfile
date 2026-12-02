@@ -29,4 +29,4 @@ EXPOSE 8080
 
 RUN mkdir /data
 
-CMD ["python3", "-m", "legacy", "--no-web"]
+CMD ["sh", "-c", "echo y | python3 -m legacy --no-web"]
