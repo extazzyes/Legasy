@@ -29,4 +29,4 @@ EXPOSE 8080
 
 RUN mkdir /data
 
-CMD ["sh", "-c", "echo y | python3 -m legacy --no-web"]
+CMD ["sh", "-c", "printf 'y\\n%s\\n%s\\n' \"$API_ID\" \"$API_HASH\" | python3 -m legacy --no-web"]
