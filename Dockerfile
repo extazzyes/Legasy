@@ -29,4 +29,4 @@ EXPOSE 8080
 
 RUN mkdir /data
 
-CMD ["sh", "-c", "python3 -c \"import os, json; json.dump({'api_id': int(os.environ.get('API_ID', 0)), 'api_hash': os.environ.get('API_HASH', ''), 'string_session': os.environ.get('STRING_SESSION', '')}, open('config.json', 'w'))\" && sed -i 's|https://mods.xdesai.top/|https://mods.hikariatama.ru/|g' legacy/modules/loader.py && python3 -m legacy --no-web"]
+CMD ["sh", "-c", "python3 -c \"import os, json; json.dump({'api_id': int(os.environ.get('API_ID', 0)), 'api_hash': os.environ.get('API_HASH', ''), 'string_session': os.environ.get('STRING_SESSION', '')}, open('config.json', 'w'))\" && python3 -c \"import pathlib; p=pathlib.Path('legacy/modules/loader.py'); p.write_text(p.read_text().replace('mods.xdesai.top', 'mods.hikariatama.ru'))\" && python3 -m legacy --no-web"]
