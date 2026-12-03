@@ -24,4 +24,4 @@ RUN pip install --no-warn-script-location --no-cache-dir -r requirements.txt
 EXPOSE 8080
 RUN mkdir /data
 
-CMD ["sh", "-c", "python3 -c \"import os, json; json.dump({'api_id': int(os.environ.get('API_ID', 0)), 'api_hash': os.environ.get('API_HASH', ''), 'string_session': os.environ.get('STRING_SESSION', '')}, open('config.json', 'w'))\" && python3 -m legacy --no-web"]
+CMD ["sh", "-c", "rm -rf /data/config*.json legacy/__pycache__ legacy/modules/__pycache__ && python3 -c \"import os, json; json.dump({'api_id': int(os.environ.get('API_ID', 0)), 'api_hash': os.environ.get('API_HASH', ''), 'string_session': os.environ.get('STRING_SESSION', ''), 'legacy.modules.loader': {'MODULES_REPO': 'https://mods.hikariatama.ru/'}}, open('/data/config.json', 'w'))\" && python3 -m legacy --no-web"]
